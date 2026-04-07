@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>URL Shortener</h1>
+    <% if (locals.id) { %>
+            <p>Short url : http://localhost:8000/<%=id%></p>
+    <% } %>
+    <br>
+    <form action="/url" method="post">
+        
+        <label> enter original url </label>
+        <input type="text" name="url" placeholder="www.example.com"/>
+        <button type="submit">generate</button>
+    </form>
+    <br>
+    <% if (locals.urls) { %>
+        <ul>
+            <% urls.forEach(function(url) { %>
+                <li><%= url.shortid%> <%= url.redirecturl %><%= url.visitHistory.length %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+    
+</body>
+</html>
